@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>世界杯 AI 女神预测赛</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <img src="10位智能体人物/10人无文字.png" alt="10位智能体女神合照">
+    <div class="hero-shade"></div>
+    <div class="hero-copy">
+      <p class="eyebrow">WORLD CUP · AI PREDICTION LEAGUE</p>
+      <h1>世界杯 AI 女神预测赛</h1>
+      <p>精准命中比分 +1 分 · 每日更新排名 · 光阈实验室 出品</p>
+      <p class="hero-disclaimer">声明：所有信息均来自于大数据整理，仅供娱乐，请谨慎对待，无任何诱导和投机目的。</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar panel">
+      <div class="date-toolbar">
+        <span class="field-label">排名日期</span>
+        <div class="date-toolbar-row">
+          <input id="ranking-date" type="date">
+          <span id="visitor-counter" class="visitor-counter">第 -- 位观众</span>
+        </div>
+        <span id="auto-score-status" class="auto-score-status">正在检查最新赛果...</span>
+      </div>
+      <div class="toolbar-actions">
+        <button id="add-match" class="primary">＋ 新增比赛</button>
+        <button id="export-data">导出备份</button>
+        <label class="button-label">导入备份<input id="import-data" type="file" accept=".json"></label>
+        <button id="reset-demo" class="danger-ghost">重置数据</button>
+      </div>
+    </section>
+
+    <section class="stats-grid" id="stats-grid"></section>
+
+    <section class="section-block">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">SCHEDULE MAP</p>
+          <h2>赛程总览</h2>
+        </div>
+        <div class="ranking-actions"><p class="section-note">实时积分 · 淘汰赛关系图</p><button id="export-schedule" class="screenshot-button">导出横屏图片</button><button id="export-schedule-portrait" class="screenshot-button">导出竖屏图片</button></div>
+      </div>
+      <div id="schedule-overview" class="schedule-overview"></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">DAILY LEADERBOARD</p>
+          <h2>选手积分排行榜</h2>
+        </div>
+        <div class="ranking-actions ranking-actions-stack">
+          <p id="ranking-caption"></p>
+          <div class="ranking-tabs" aria-label="排行榜类型">
+            <button class="ranking-tab active" data-ranking-scope="ai">AI 10人榜</button>
+            <button class="ranking-tab" data-ranking-scope="all">12人机总榜</button>
+          </div>
+          <div class="ranking-export-actions">
+            <button id="export-ranking-ai" class="screenshot-button">AI 10人榜横屏</button>
+            <button id="export-ranking-ai-portrait" class="screenshot-button">AI 10人榜竖屏</button>
+            <button id="export-ranking-all" class="screenshot-button">人机榜横屏</button>
+            <button id="export-ranking-all-portrait" class="screenshot-button">人机榜竖屏</button>
+          </div>
+        </div>
+      </div>
+      <div id="podium" class="podium"></div>
+      <div id="leaderboard" class="leaderboard panel"></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">DAILY PREDICTIONS</p>
+          <h2>选手比赛预测</h2>
+        </div>
+        <div class="ranking-actions ranking-actions-stack">
+          <p id="daily-caption"></p>
+          <div class="ranking-export-actions">
+            <button id="export-daily-ai" class="screenshot-button">AI 10人榜横屏</button>
+            <button id="export-daily-ai-portrait" class="screenshot-button">AI 10人榜竖屏</button>
+            <button id="export-daily-all" class="screenshot-button">12人机榜横屏</button>
+            <button id="export-daily-all-portrait" class="screenshot-button">12人机榜竖屏</button>
+          </div>
+        </div>
+      </div>
+      <div id="daily-agent-tabs" class="daily-agent-tabs panel"></div>
+      <div id="daily-predictions" class="daily-predictions panel"></div>
+    </section>
+
+
+    <section class="section-block">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">MATCH CENTER</p>
+          <h2>比赛预测中心</h2>
+        </div>
+        <div class="filters">
+          <button type="button" class="quick-filter" data-match-filter-button="pending">等待赛果</button>
+          <button type="button" class="quick-filter" data-match-filter-button="all">全部比赛</button>
+          <button type="button" class="quick-filter" data-match-filter-button="complete">今日完赛</button>
+          <select id="match-filter">
+            <option value="" selected>筛选比赛</option>
+            <option value="group-r1">小组赛第1轮</option>
+            <option value="group-r2">小组赛第2轮</option>
+            <option value="group-r3">小组赛第3轮</option>
+            <option value="r32">淘汰赛1/16决赛</option>
+            <option value="r16">淘汰赛16强</option>
+            <option value="qf">淘汰赛8强</option>
+            <option value="sf">淘汰赛4强 / 半决赛</option>
+            <option value="final">决赛</option>
+            <option value="third">季军赛</option>
+          </select>
+          <input id="match-search" type="search" placeholder="搜索球队或阶段">
+        </div>
+      </div>
+      <div id="matches" class="matches"></div>
+    </section>
+  </main>
+  <footer class="site-footer">光阈实验室 出品</footer>
+
+  <dialog id="match-dialog">
+    <form id="match-form" method="dialog">
+      <div class="dialog-head">
+        <h3 id="dialog-title">新增比赛</h3>
+        <button type="button" class="icon-button" data-close>×</button>
+      </div>
+      <input id="match-id" type="hidden">
+      <div class="form-grid">
+        <label>比赛编号<input id="match-number" required placeholder="M01"></label>
+        <label>比赛日期<input id="match-date" type="date" required></label>
+        <label>阶段<input id="match-stage" required placeholder="小组赛 A组"></label>
+        <label>开球时间（北京时间）<input id="match-time" type="time" value="20:00"></label>
+        <label>主队<input id="home-team" required placeholder="墨西哥"></label>
+        <label>客队<input id="away-team" required placeholder="南非"></label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" data-close>取消</button>
+        <button class="primary" value="default">保存比赛</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="prediction-dialog" class="wide-dialog">
+    <form id="prediction-form" method="dialog">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">SCORE PREDICTIONS</p>
+          <h3 id="prediction-title"></h3>
+        </div>
+        <button type="button" class="icon-button" data-close>×</button>
+      </div>
+      <input id="prediction-match-id" type="hidden">
+      <div id="prediction-fields" class="prediction-fields"></div>
+      <div class="result-entry">
+        <strong>真实赛果</strong>
+        <span>录入后自动判定比分命中；淘汰赛点球可单独记录</span>
+        <div class="score-inputs">
+          <input id="result-home" type="number" min="0" max="30" placeholder="-">
+          <b>:</b>
+          <input id="result-away" type="number" min="0" max="30" placeholder="-">
+        </div>
+        <div class="penalty-entry">
+          <span>点球比分（淘汰赛可选）</span>
+          <div class="score-inputs penalty-score-inputs">
+            <input id="penalty-home" type="number" min="0" max="30" placeholder="-">
+            <b>:</b>
+            <input id="penalty-away" type="number" min="0" max="30" placeholder="-">
+            <select id="penalty-winner">
+              <option value="">自动判定晋级方</option>
+              <option value="home">主队点球晋级</option>
+              <option value="away">客队点球晋级</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button id="clear-result" type="button" class="danger-ghost">清除赛果</button>
+        <button type="button" data-close>取消</button>
+        <button class="primary" value="default">保存预测与赛果</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="agent-dialog" class="agent-dialog">
+    <div class="agent-dialog-head">
+      <div>
+        <p class="eyebrow">PLAYER PROFILE</p>
+        <h3 id="agent-dialog-title"></h3>
+      </div>
+      <button type="button" class="icon-button" data-close>×</button>
+    </div>
+    <div id="agent-profile"></div>
+    <div class="dialog-actions agent-dialog-actions">
+      <button id="edit-agent-profile">编辑选手简介</button>
+      <button id="export-agent" class="screenshot-button">导出横屏图片</button>
+      <button id="export-agent-portrait" class="screenshot-button">导出竖屏图片</button>
+      <button type="button" data-close>关闭</button>
+    </div>
+  </dialog>
+
+  <dialog id="agent-edit-dialog">
+    <form id="agent-edit-form" method="dialog">
+      <div class="dialog-head">
+        <h3>编辑选手简介</h3>
+        <button type="button" class="icon-button" data-close>×</button>
+      </div>
+      <div class="form-grid">
+        <label>选手名字<input id="profile-name" required></label>
+        <label>别名 / 模型<input id="profile-alias" required></label>
+        <label>来自国家<input id="profile-country" required></label>
+        <label>世界 AI 排名<input id="profile-world-rank" placeholder="例如：1 或 无排名" required></label>
+      </div>
+      <label class="profile-style-label">分析风格<textarea id="profile-style" rows="4" required></textarea></label>
+      <div class="dialog-actions">
+        <button type="button" data-close>取消</button>
+        <button class="primary" value="default">保存简介</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="analysis-dialog">
+    <div class="analysis-dialog-head">
+      <div>
+        <p class="eyebrow">PREDICTION ANALYSIS</p>
+        <h3 id="analysis-title"></h3>
+      </div>
+      <button type="button" class="icon-button" data-close>×</button>
+    </div>
+    <div id="analysis-content"></div>
+    <div class="dialog-actions analysis-actions"><button id="export-analysis" class="screenshot-button">导出横屏图片</button><button id="export-analysis-portrait" class="screenshot-button">导出竖屏图片</button><button type="button" data-close>关闭</button></div>
+  </dialog>
+
+  <template id="empty-template">
+    <div class="empty panel">
+      <strong>还没有符合条件的比赛</strong>
+      <span>新增一场比赛，预测联赛就可以开球了。</span>
+    </div>
+  </template>
+
+  <script>window.READ_ONLY_MODE = true;</script>
+  <script src="public-state.js?v=5-14-9"></script>
+  <script src="schedule.js?v=20260708-5"></script>
+  <script src="predictions.js?v=20260708-5"></script>
+  <script src="assets-data.js?v=20260708-5"></script>
+  <script src="app.js?v=20260708-5"></script>
+</body>
+</html>

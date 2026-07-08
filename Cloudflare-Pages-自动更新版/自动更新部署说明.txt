@@ -1,0 +1,40 @@
+世界杯 AI 女神预测赛：Cloudflare Pages 自动更新赛果部署说明
+
+这个版本会在访客打开页面时自动读取最新完赛比分，并自动重新计算精准命中、积分和排名。
+赛果缓存 15 分钟，部署完成后不需要每天录入或重新上传。
+
+首次设置步骤：
+
+1. 打开以下网址，免费注册并取得 API Token：
+   https://www.football-data.org/client/register
+
+2. 把“Cloudflare-Pages-自动更新版”文件夹里面的所有内容上传到 GitHub 仓库。
+   仓库首页必须直接看到 site 文件夹和 functions 文件夹。
+
+3. 登录 Cloudflare，在 Pages 中创建项目，并连接刚才的 GitHub 仓库。
+
+4. 构建设置：
+   构建命令：exit 0
+   输出目录：site
+
+5. 在 Cloudflare 项目中打开：
+   设置 → 变量和机密 → 新增机密
+
+   名称填写：
+   FOOTBALL_DATA_TOKEN
+
+   值填写：
+   football-data.org 提供的 API Token
+
+6. 保存后重新部署一次。
+
+7. 打开部署后的网站。
+   排名日期下方显示“自动赛果已同步”，代表配置成功。
+
+注意：
+
+- 自动同步使用比赛全场结束后的正式比分。
+- 即使修改了网页中显示的球队名称，仍会按照原始球队身份匹配赛果。
+- 如果显示“尚未配置 FOOTBALL_DATA_TOKEN”，请检查 Cloudflare 中的机密名称和值。
+- Cloudflare Pages 普通拖拽上传不能运行自动赛果接口，必须使用 GitHub 连接部署。
+- 仓库中的 functions/api/results.js 是自动赛果接口，不能删除。
